@@ -1,0 +1,95 @@
+services:
+  namenode:
+    build: .
+    image: hadoop-aula:3.5.0
+    container_name: namenode
+    hostname: namenode
+    environment:
+      ROLE: namenode
+    ports:
+      - "9870:9870"
+      - "9000:9000"
+    volumes:
+      - namenode_data:/data
+    networks: [hadoopnet]
+
+  resourcemanager:
+    image: hadoop-aula:3.5.0
+    container_name: resourcemanager
+    hostname: resourcemanager
+    environment:
+      ROLE: resourcemanager
+    depends_on: [namenode]
+    ports:
+      - "8088:8088"
+    networks: [hadoopnet]
+
+  datanode1:
+    image: hadoop-aula:3.5.0
+    container_name: datanode1
+    hostname: datanode1
+    environment:
+      ROLE: datanode
+    depends_on: [namenode]
+    volumes:
+      - datanode1_data:/data
+    networks: [hadoopnet]
+
+  datanode2:
+    image: hadoop-aula:3.5.0
+    container_name: datanode2
+    hostname: datanode2
+    environment:
+      ROLE: datanode
+    depends_on: [namenode]
+    volumes:
+      - datanode2_data:/data
+    networks: [hadoopnet]
+
+  datanode3:
+    image: hadoop-aula:3.5.0
+    container_name: datanode3
+    hostname: datanode3
+    environment:
+      ROLE: datanode
+    depends_on: [namenode]
+    volumes:
+      - datanode3_data:/data
+    networks: [hadoopnet]
+
+  nodemanager1:
+    image: hadoop-aula:3.5.0
+    container_name: nodemanager1
+    hostname: nodemanager1
+    environment:
+      ROLE: nodemanager
+    depends_on: [resourcemanager]
+    networks: [hadoopnet]
+
+  nodemanager2:
+    image: hadoop-aula:3.5.0
+    container_name: nodemanager2
+    hostname: nodemanager2
+    environment:
+      ROLE: nodemanager
+    depends_on: [resourcemanager]
+    networks: [hadoopnet]
+
+  nodemanager3:
+    image: hadoop-aula:3.5.0
+    container_name: nodemanager3
+    hostname: nodemanager3
+    environment:
+      ROLE: nodemanager
+    depends_on: [resourcemanager]
+    networks: [hadoopnet]
+
+networks:
+  hadoopnet:
+    name: hadoop-aula-net
+
+volumes:
+  namenode_data:
+  datanode1_data:
+  datanode2_data:
+  datanode3_data:
